@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-edition="public">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nodes — UPSC Intelligence Workspace</title>
+<meta name="description" content="Nodes — UPSC Intelligence Workspace. A CSE Prelims 2027 study workspace; learner records stay on this device.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/nodes/styles/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell" id="shell">
+  <a class="brand" href="#/dashboard" aria-label="Nodes, go to dashboard">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span><span class="brand-name">Nodes</span><span class="brand-sub">UPSC Intelligence Workspace</span></span>
+  </a>
+
+  <header class="topbar">
+    <nav class="crumbs" aria-label="Breadcrumb" id="crumbs"><span class="here">Loading</span></nav>
+    <form class="search" role="search" id="search-form">
+      <label class="sr-only" for="q">Search concepts, syllabus sections and methods</label>
+      <input id="q" name="q" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Search concepts, syllabus, methods">
+      <span class="kbd" aria-hidden="true">/</span>
+    </form>
+    <div class="learner" id="learner" aria-live="polite">
+      <span class="learner-dot" aria-hidden="true">L</span>
+      <span class="learner-text"><b>Local learner</b> · this device</span>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Primary" id="nav">
+    <div class="nav-label">Workspace</div>
+    <a href="#/dashboard" data-nav="dashboard">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="6" rx="1"/><rect x="9" y="2" width="5" height="3" rx="1"/><rect x="9" y="7" width="5" height="7" rx="1"/><rect x="2" y="10" width="5" height="4" rx="1"/></svg>
+      Dashboard</a>
+    <a href="#/study" data-nav="study">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h4.5a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 0-1.5-1.5H2z"/><path d="M14 3.5H9.5A1.5 1.5 0 0 0 8 5v8.5a1.5 1.5 0 0 1 1.5-1.5H14z"/></svg>
+      Study</a>
+    <a href="#/syllabus" data-nav="syllabus">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10M3 8h10M3 13h6"/><circle cx="12.5" cy="12.5" r="1.5"/></svg>
+      Syllabus</a>
+    <div class="nav-label">Material</div>
+    <a href="#/pyq" data-nav="pyq">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2" width="11" height="12" rx="1.5"/><path d="M5 5.5h6M5 8h6M5 10.5h3.5"/></svg>
+      PYQs</a>
+    <div class="nav-label">Learner</div>
+    <a href="#/revision" data-nav="revision">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6"/><path d="M13 2.5V5h-2.5"/></svg>
+      Revision<span class="count" id="nav-revision-count"></span></a>
+    <a href="#/analytics" data-nav="analytics">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11"/><path d="M4.5 11V8M8 11V4.5M11.5 11V6.5"/></svg>
+      Analytics</a>
+    <div class="nav-foot" id="nav-foot">
+      <b>Local-only.</b> No account. Learner data stays on this device.
+    </div>
+  </nav>
+
+  <div class="loading" id="loading" aria-hidden="true" hidden></div>
+
+  <main class="main" id="main" tabindex="-1">
+    <div class="page" id="page">
+      <div class="empty" id="boot"><b>Loading the workspace</b>Reading the published read model.</div>
+    </div>
+  </main>
+</div>
+
+<noscript>
+  <p style="padding:24px">This application needs JavaScript.</p>
+</noscript>
+
+<script src="/nodes/learner.js"></script>
+<script type="module" src="/nodes/src/main.js"></script>
+</body>
+</html>

@@ -120,6 +120,19 @@ export function Footer() {
         </div>
       </div>
 
+      {/* Nodes is a separate application. Its entry sits in the footer's bottom
+          padding, out of flow, so nothing in the footer moves or reflows. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-5">
+        <div className="container-px flex justify-center sm:justify-start">
+          <a
+            href="/nodes"
+            className="pointer-events-auto inline-block py-2 font-mono text-[10px] uppercase tracking-widest text-muted transition hover:text-white"
+          >
+            Nodes
+          </a>
+        </div>
+      </div>
+
       <style jsx>{`
         :global(.footer-link) {
           display: block;
