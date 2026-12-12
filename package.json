@@ -12,7 +12,6 @@
   "dependencies": {
     "clsx": "^2.1.1",
     "framer-motion": "^11.18.0",
-    "gsap": "^3.12.7",
     "lenis": "^1.1.18",
     "next": "^15.5.19",
     "react": "^19.0.0",

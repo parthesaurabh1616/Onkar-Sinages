@@ -449,14 +449,25 @@ export type WorkItem = {
   src: string;
   /** Written for screen readers — describes the photo, never the filename. */
   alt: string;
+  /** Which filter tab this project appears under. */
+  group: WorkGroup;
   /** Lets a card claim extra grid area in the showcase mosaic. */
   feature?: boolean;
+  /** Portrait photos get a tall tile so the sign is not cropped away. */
+  shape?: "tall";
 };
 
 // ===== Work portfolio — SINGLE SOURCE OF TRUTH =====
-// These entries mirror the printed Corporate Profile (public/booklet.html) so
-// the website and the PDF can never drift apart. Titles/categories are the
-// owner-approved labels already used in print — do not invent new ones here.
+// The original 16 entries mirror the printed Corporate Profile
+// (public/booklet.html). The entries marked "Dec 2026" are new completed jobs
+// from the owner's own photos (WhatsApp folder, 11 Dec 2026). Their titles use
+// only the business name visible on the sign itself — no invented clients,
+// locations or specifications. The print profile does not include them yet.
+//
+// Photos left OUT of the Dec 2026 set on purpose: two blurry/low-resolution
+// shots, a WhatsApp status screenshot (app buttons over the photo), a
+// near-duplicate, a weak tilted menu-panel shot, and residential name plates
+// that show private people's names and flat numbers.
 //
 // EXCLUDED ON PURPOSE (left untracked in /public, not published as our work
 // and deliberately NOT committed — both are third-party imagery we hold no
@@ -466,9 +477,58 @@ export type WorkItem = {
 //   vehicle-mumbai-indians.jpg  — carries a MumbaiIndians.com press watermark;
 //                                 provenance unconfirmed.
 // Re-include either one ONLY after the owner confirms we executed the job.
+
+/** Filter tabs in the Work section. Every WorkItem belongs to exactly one. */
+export const WORK_GROUPS = [
+  { id: "signage", label: "Signage & LED" },
+  { id: "shopfronts", label: "Shop Fronts" },
+  { id: "vehicles", label: "Vehicle Branding" },
+  { id: "wayfinding", label: "Wayfinding" },
+  { id: "interiors", label: "Interiors & Exhibitions" },
+  { id: "graphics", label: "Graphics & Displays" },
+] as const;
+
+export type WorkGroup = (typeof WORK_GROUPS)[number]["id"];
+
 export const WORK: WorkItem[] = [
+  // ---- Dec 2026 + existing, ordered so the first screen shows variety ----
+  {
+    id: "hospital-facade",
+    group: "shopfronts",
+    category: "Facade Signage",
+    title: "Hospital frontage & service panels",
+    src: "/images/work/hospital-facade.jpg",
+    alt: "Hospital frontage at night with an illuminated Marathi name board, a lit green cross and a row of printed service panels above.",
+    feature: true,
+  },
+  {
+    id: "together-co-window",
+    group: "signage",
+    category: "Halo-lit Sign",
+    title: "Hanging halo-lit sign · Together & Co.",
+    src: "/images/work/together-co-window.jpg",
+    alt: "Together & Co. sign with warm halo-lit letters on a dark panel, hung inside a restaurant window.",
+  },
+  {
+    id: "yogeshwari-pylon",
+    group: "signage",
+    category: "Pylon & Monolith",
+    title: "Menu pylon · Yogeshwari Misal",
+    src: "/images/work/yogeshwari-pylon.jpg",
+    alt: "Tall red roadside pylon for Yogeshwari Misal listing the menu in Marathi, photographed at night.",
+    shape: "tall",
+  },
+  {
+    id: "crust-and-co",
+    group: "signage",
+    category: "LED Signage",
+    title: "Illuminated logo sign · Crust & Co.",
+    src: "/images/work/crust-and-co.jpg",
+    alt: "Crust & Co. pizza restaurant logo sign glowing above the shop shutter at night.",
+  },
   {
     id: "skf-bus",
+    group: "vehicles",
     category: "Bus & Coach",
     title: "Full bus wraps · SKF",
     src: "/images/work/skf-bus.jpg",
@@ -476,42 +536,67 @@ export const WORK: WorkItem[] = [
     feature: true,
   },
   {
-    id: "vehicle-bjp",
-    category: "Campaign",
-    title: "Political campaign vehicle",
-    src: "/images/work/vehicle-bjp.jpg",
-    alt: "Campaign vehicle wrapped in party branding for a political outreach drive.",
+    id: "socrates-cafe",
+    group: "signage",
+    category: "LED Signage",
+    title: "Lit letter signage · Socrates Café",
+    src: "/images/work/socrates-cafe.jpg",
+    alt: "Socrates Café lit letters and round logo glowing on a dark facade at night.",
   },
   {
-    id: "vehicle-ladkibahin",
-    category: "Govt. Outreach",
-    title: "Scheme awareness fleet",
-    src: "/images/work/vehicle-ladkibahin.jpg",
-    alt: "Government scheme awareness vehicle branded for a public outreach fleet.",
+    id: "knots-needles",
+    group: "shopfronts",
+    category: "Shop Front",
+    title: "Boutique frontage · Knots & Needles",
+    src: "/images/work/knots-needles.jpg",
+    alt: "Knots & Needles boutique front with a floral printed fascia board and matching side posters at the entrance.",
+    shape: "tall",
   },
   {
-    id: "vehicle-casino",
-    category: "Transit",
-    title: "Full transit bus wrap",
-    src: "/images/work/vehicle-casino.jpg",
-    alt: "City transit bus carrying a full-body printed vinyl wrap.",
+    id: "aayus-nail-studio",
+    group: "signage",
+    category: "LED Signage",
+    title: "Lit fascia sign · Aayus Nail Studio",
+    src: "/images/work/aayus-nail-studio.jpg",
+    alt: "Aayus Nail Studio fascia with glowing blue and pink script letters and a round logo, lit at night.",
   },
   {
-    id: "vehicle-force",
-    category: "Sports Fleet",
-    title: "Puneri Paltan team van",
-    src: "/images/work/vehicle-force.jpg",
-    alt: "Puneri Paltan team van finished in full sports-fleet graphics.",
+    id: "shivaji-farm-mural",
+    group: "graphics",
+    category: "Wall Graphics",
+    title: "Café wall graphic · Shivaji Strawberry Farm",
+    src: "/images/work/shivaji-farm-mural.jpg",
+    alt: "Large printed wall graphic for Shivaji Strawberry Farm showing a couple enjoying strawberry juice, with a list of product highlights.",
+    feature: true,
   },
   {
-    id: "vehicle-tsi",
-    category: "Motorsport",
-    title: "Race car livery · TSI",
-    src: "/images/work/vehicle-tsi.jpg",
-    alt: "Race car finished in a TSI motorsport livery applied in cast vinyl.",
+    id: "table-stories",
+    group: "signage",
+    category: "LED Signage",
+    title: "Lit letter signage · Table Stories Courtyard",
+    src: "/images/work/table-stories.jpg",
+    alt: "Table Stories Courtyard logo and lit letters glowing at night above the restaurant entrance.",
+    shape: "tall",
+  },
+  {
+    id: "teknionix-board",
+    group: "signage",
+    category: "Industrial Signage",
+    title: "Company board · Teknionix Engineering",
+    src: "/images/work/teknionix-board.jpg",
+    alt: "Blue Teknionix Engineering company board with address and contact details, being fixed at an industrial unit.",
+  },
+  {
+    id: "yogeshwari-facade",
+    group: "shopfronts",
+    category: "Shop Front",
+    title: "Restaurant frontage · Yogeshwari Misal & Bhel",
+    src: "/images/work/yogeshwari-facade.jpg",
+    alt: "Yogeshwari Misal & Bhel restaurant front with a lit Marathi name board and a strip of printed food panels.",
   },
   {
     id: "wayfinding-tri",
+    group: "signage",
     category: "Pylon & Monolith",
     title: "Brand pylon signage",
     src: "/images/work/wayfinding-tri.jpg",
@@ -519,7 +604,115 @@ export const WORK: WorkItem[] = [
     feature: true,
   },
   {
+    id: "shivaji-farm-cutout",
+    group: "graphics",
+    category: "Cut-out Display",
+    title: "Selfie cut-out · Shivaji Strawberry Farm",
+    src: "/images/work/shivaji-farm-cutout.jpg",
+    alt: "Strawberry-shaped 'I'm a Farmer' selfie cut-out with a heart-shaped opening, made for Shivaji Strawberry Farm.",
+    shape: "tall",
+  },
+  {
+    id: "together-co-letters",
+    group: "signage",
+    category: "Fabrication",
+    title: "Halo-lit letters, close up · Together & Co.",
+    src: "/images/work/together-co-letters.jpg",
+    alt: "Close-up of the Together & Co. letters glowing with a warm halo on a dark panel before installation.",
+  },
+  {
+    id: "metro-mobile",
+    group: "shopfronts",
+    category: "Shop Front",
+    title: "Store frontage · Metro Mobile & Electronics",
+    src: "/images/work/metro-mobile.jpg",
+    alt: "Metro Mobile & Electronics store front with a large red lit name board, brand strip and a Marathi name board below.",
+    shape: "tall",
+  },
+  {
+    id: "shivaji-farm-board",
+    group: "graphics",
+    category: "Outdoor Board",
+    title: "Farm attractions board · Shivaji Strawberry Farm",
+    src: "/images/work/shivaji-farm-board.jpg",
+    alt: "Printed Shivaji Strawberry Farm board listing farm attractions, set among flowering plants.",
+  },
+  {
+    id: "evacare-dental",
+    group: "shopfronts",
+    category: "Clinic Signage",
+    title: "Clinic fascia · Evacare Dental Clinic",
+    src: "/images/work/evacare-dental.jpg",
+    alt: "Evacare Dental Clinic lit fascia with a tooth logo above the clinic entrance at night.",
+  },
+  {
+    id: "vnora-board",
+    group: "signage",
+    category: "Signboard",
+    title: "Name board · Vnora",
+    src: "/images/work/vnora-board.jpg",
+    alt: "Grey Vnora 'Dine | Drink | Unwind' name board with white lettering and a green leaf, ready for installation.",
+  },
+  {
+    id: "hyundai-parts-dealer",
+    group: "signage",
+    category: "Lit Board",
+    title: "Dealer board · Shiv Shakti Auto Parts",
+    src: "/images/work/hyundai-parts-dealer.jpg",
+    alt: "Lit Hyundai Genuine Parts board for Shiv Shakti Auto Parts, glowing at night.",
+  },
+  {
+    id: "direction-boards",
+    group: "wayfinding",
+    category: "Directional",
+    title: "Roadside direction boards",
+    src: "/images/work/direction-boards.jpg",
+    alt: "Three stacked lit direction boards on a steel post pointing to a wrestling academy, a shooting club and a school.",
+    shape: "tall",
+  },
+  {
+    id: "vehicle-bjp",
+    group: "vehicles",
+    category: "Campaign",
+    title: "Political campaign vehicle",
+    src: "/images/work/vehicle-bjp.jpg",
+    alt: "Campaign vehicle wrapped in party branding for a political outreach drive.",
+  },
+  {
+    id: "vehicle-ladkibahin",
+    group: "vehicles",
+    category: "Govt. Outreach",
+    title: "Scheme awareness fleet",
+    src: "/images/work/vehicle-ladkibahin.jpg",
+    alt: "Government scheme awareness vehicle branded for a public outreach fleet.",
+  },
+  {
+    id: "vehicle-casino",
+    group: "vehicles",
+    category: "Transit",
+    title: "Full transit bus wrap",
+    src: "/images/work/vehicle-casino.jpg",
+    alt: "City transit bus carrying a full-body printed vinyl wrap.",
+  },
+  {
+    id: "vehicle-force",
+    group: "vehicles",
+    category: "Sports Fleet",
+    title: "Puneri Paltan team van",
+    src: "/images/work/vehicle-force.jpg",
+    alt: "Puneri Paltan team van finished in full sports-fleet graphics.",
+  },
+  {
+    id: "vehicle-tsi",
+    group: "vehicles",
+    category: "Motorsport",
+    title: "Race car livery · TSI",
+    src: "/images/work/vehicle-tsi.jpg",
+    alt: "Race car finished in a TSI motorsport livery applied in cast vinyl.",
+  },
+  {
     id: "wayfinding-piller",
+    group: "wayfinding",
     category: "Directional",
     title: "Plant wayfinding",
     src: "/images/work/wayfinding-piller.jpg",
@@ -527,6 +720,7 @@ export const WORK: WorkItem[] = [
   },
   {
     id: "wayfinding-resort",
+    group: "wayfinding",
     category: "Campus & Resort",
     title: "Facility signage",
     src: "/images/work/wayfinding-resort.jpg",
@@ -534,6 +728,7 @@ export const WORK: WorkItem[] = [
   },
   {
     id: "exhibition-southco-stall",
+    group: "interiors",
     category: "Exhibitions",
     title: "Stall fabrication & branding",
     src: "/images/work/exhibition-southco-stall.jpg",
@@ -541,6 +736,7 @@ export const WORK: WorkItem[] = [
   },
   {
     id: "exhibition-industrial",
+    group: "interiors",
     category: "Exhibitions",
     title: "Industrial expo stalls",
     src: "/images/work/exhibition-industrial.jpg",
@@ -548,6 +744,7 @@ export const WORK: WorkItem[] = [
   },
   {
     id: "corporate-reception",
+    group: "interiors",
     category: "Reception",
     title: "Reception & lobby branding",
     src: "/images/work/corporate-reception.jpg",
@@ -555,6 +752,7 @@ export const WORK: WorkItem[] = [
   },
   {
     id: "corporate-interior",
+    group: "interiors",
     category: "Corporate",
     title: "Corporate interior displays",
     src: "/images/work/corporate-interior.jpg",
@@ -562,6 +760,7 @@ export const WORK: WorkItem[] = [
   },
   {
     id: "wall-skoda",
+    group: "graphics",
     category: "Wall Graphics",
     title: "Heritage & campus walls",
     src: "/images/work/wall-skoda.jpg",
@@ -569,6 +768,7 @@ export const WORK: WorkItem[] = [
   },
   {
     id: "floor-decals",
+    group: "interiors",
     category: "Floor & Ceiling",
     title: "Covering decals",
     src: "/images/work/floor-decals.jpg",
@@ -576,6 +776,7 @@ export const WORK: WorkItem[] = [
   },
   {
     id: "glass-branding",
+    group: "interiors",
     category: "Corporate Branding",
     title: "Glass & office branding",
     src: "/images/work/glass-branding.jpg",

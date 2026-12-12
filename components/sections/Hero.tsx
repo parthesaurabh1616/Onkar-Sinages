@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useQuote } from "@/components/providers/QuoteProvider";
 import { Icon } from "@/components/ui/Icon";
@@ -9,7 +9,6 @@ import { Media } from "@/components/ui/Media";
 export function Hero() {
   const ref = useRef<HTMLDivElement>(null);
   const { open } = useQuote();
-  const [videoOk, setVideoOk] = useState(false);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
@@ -24,7 +23,8 @@ export function Hero() {
       ref={ref}
       className="relative flex min-h-[76svh] items-center overflow-hidden bg-primary"
     >
-      {/* Background: photo base + optional video overlay (drop /videos/hero.mp4) */}
+      {/* Background photo. (There is no hero video file, so no <video> tag: it
+          only caused a failed request on every visit.) */}
       <motion.div style={{ y: yBg }} className="absolute inset-0 scale-110">
         <Media
           src="/images/hero/hero.jpg"
@@ -34,19 +34,6 @@ export function Hero() {
           overlay={false}
           caption="hero/hero.jpg"
         />
-        {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          onLoadedData={() => setVideoOk(true)}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
-            videoOk ? "opacity-100" : "opacity-0"
-          }`}
-        >
-          <source src="/videos/hero.mp4" type="video/mp4" />
-        </video>
       </motion.div>
 
       {/* Cinematic grades */}

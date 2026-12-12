@@ -62,7 +62,7 @@ export function Footer() {
 
           <FooterCol title="Navigate">
             {NAV_LINKS.map((l) => (
-              <a key={l.href} href={l.href} className="footer-link">
+              <a key={l.href} href={`/${l.href}`} className="footer-link">
                 {l.label}
               </a>
             ))}
@@ -97,7 +97,7 @@ export function Footer() {
             <a href="/catalogue" className="footer-link">
               Download Catalogue
             </a>
-            <a href="#contact" className="footer-link">
+            <a href="/#contact" className="footer-link">
               Distributor Inquiry
             </a>
             <a href={`tel:${SITE.phone}`} className="footer-link">

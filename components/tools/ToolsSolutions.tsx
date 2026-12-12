@@ -37,6 +37,7 @@ export function ToolsSolutions() {
             >
               <div className="relative h-48 border-b border-surface-border bg-[#0f0d0a]">
                 <Media
+                  sizes="(min-width: 1024px) 50vw, 100vw"
                   src={s.image}
                   alt={s.imageAlt}
                   overlay={false}

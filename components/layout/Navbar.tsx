@@ -84,7 +84,7 @@ export function Navbar({
 
         <div className="flex items-center gap-2">
           <a
-            href="#contact"
+            href={`tel:${SITE.phone}`}
             className="hidden text-sm font-medium text-muted transition hover:text-white sm:inline"
           >
             {SITE.phoneDisplay}

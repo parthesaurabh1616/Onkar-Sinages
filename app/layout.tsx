@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     description: SITE.description,
     images: [
       {
-        url: "/og.svg",
+        url: "/og.jpg",
         width: 1200,
         height: 630,
         alt: `${SITE.name} — Advertising Infrastructure Partner`,
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${SITE.name} — Advertising Infrastructure Partner`,
     description: SITE.description,
-    images: ["/og.svg"],
+    images: ["/og.jpg"],
   },
   robots: {
     index: true,

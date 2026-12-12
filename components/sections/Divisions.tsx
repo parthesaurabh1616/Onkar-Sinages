@@ -88,6 +88,7 @@ export function Divisions() {
             >
               <div className="relative h-52 sm:h-64">
                 <Media
+                  sizes="(min-width: 1024px) 50vw, 100vw"
                   src={d.image}
                   alt={d.imageAlt}
                   className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"

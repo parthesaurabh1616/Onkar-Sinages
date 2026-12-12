@@ -66,6 +66,7 @@ export function ReNew() {
         <div>
           <div className="relative aspect-[16/10] overflow-hidden rounded-4xl border border-surface-border">
             <Media
+              sizes="(min-width: 1024px) 50vw, 100vw"
               src="/images/tools/mfg-regrinding.jpg"
               alt="Cutting tool being reground under flood coolant on a precision grinding machine."
               className="absolute inset-0"

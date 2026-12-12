@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -13,6 +14,10 @@ import { cn } from "@/lib/utils";
  * the onLoad handler (during hydration), which would otherwise leave the
  * image stuck invisible after a refresh. We guard against that by checking
  * `img.complete` on mount — the standard fix for the cached-image problem.
+ *
+ * Photos go through next/image, so each visitor gets a resized AVIF/WebP
+ * copy that fits their screen instead of the full original JPG. Pass `sizes`
+ * (how wide the slot is on screen) so the browser picks the smallest copy.
  */
 type Status = "loading" | "loaded" | "error";
 
@@ -25,6 +30,8 @@ export function Media({
   caption,
   priority = false,
   overlay = true,
+  sizes = "100vw",
+  quality = 75,
 }: {
   src: string;
   alt: string;
@@ -34,6 +41,9 @@ export function Media({
   caption?: string;
   priority?: boolean;
   overlay?: boolean;
+  /** Rendered width of the slot, e.g. "(min-width: 1024px) 33vw, 50vw". */
+  sizes?: string;
+  quality?: number;
 }) {
   const [status, setStatus] = useState<Status>("loading");
   const ref = useRef<HTMLImageElement>(null);
@@ -63,18 +73,18 @@ export function Media({
 
       {/* Real photo — removed entirely if it 404s so the placeholder shows */}
       {status !== "error" && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <Image
           ref={ref}
           src={src}
           alt={alt}
-          loading={priority ? "eager" : "lazy"}
-          decoding="async"
-          fetchPriority={priority ? "high" : "auto"}
+          fill
+          sizes={sizes}
+          quality={quality}
+          priority={priority}
           onLoad={() => setStatus("loaded")}
           onError={() => setStatus("error")}
           className={cn(
-            "absolute inset-0 h-full w-full object-cover transition-opacity duration-500",
+            "object-cover transition-opacity duration-500",
             status === "loaded" ? "opacity-100" : "opacity-0",
             imgClassName
           )}

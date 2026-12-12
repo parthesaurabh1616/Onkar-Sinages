@@ -33,6 +33,7 @@ export function Services() {
               {/* Image header */}
               <div className="relative aspect-[16/9] overflow-hidden">
                 <Media
+                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                   src={s.image}
                   alt={s.name}
                   className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"

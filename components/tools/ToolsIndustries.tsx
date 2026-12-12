@@ -130,7 +130,12 @@ export function ToolsIndustries() {
               key={img.src}
               className="relative h-40 overflow-hidden rounded-2xl border border-surface-border"
             >
-              <Media src={img.src} alt={img.alt} className="absolute inset-0" />
+              <Media
+                sizes="(min-width: 640px) 33vw, 100vw"
+                src={img.src}
+                alt={img.alt}
+                className="absolute inset-0"
+              />
               <figcaption className="absolute inset-x-0 bottom-0 p-4 font-mono text-[10px] uppercase tracking-[0.18em] text-white/85">
                 {img.label}
               </figcaption>

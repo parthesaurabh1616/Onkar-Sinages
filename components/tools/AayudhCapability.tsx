@@ -42,6 +42,7 @@ export function AayudhCapability() {
             >
               <div className="relative h-40">
                 <Media
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                   src={item.image}
                   alt={item.imageAlt}
                   overlay={false}
@@ -91,6 +92,7 @@ export function AayudhCapability() {
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-paper-line">
             <Media
+              sizes="(min-width: 1024px) 50vw, 100vw"
               src="/images/tools/aayudh-plant.jpg"
               alt="Aayudh Tools manufacturing facility with the team assembled outside the building."
               overlay={false}

@@ -59,6 +59,7 @@ export function ToolsRange() {
             >
               <div className="relative h-44 border-b border-paper-line bg-white">
                 <Media
+                  sizes="(min-width: 640px) 50vw, 100vw"
                   src={cat.image}
                   alt={cat.imageAlt}
                   overlay={false}
@@ -147,6 +148,7 @@ export function ToolsRange() {
               >
                 <div className="relative h-56 border-b border-paper-line bg-white">
                   <Media
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     src={p.image}
                     alt={p.imageAlt}
                     overlay={false}

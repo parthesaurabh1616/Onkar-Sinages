@@ -103,6 +103,7 @@ export function ToolsHero() {
         >
           <div className="relative aspect-[4/5] overflow-hidden rounded-4xl border border-surface-border">
             <Media
+              sizes="(min-width: 1024px) 50vw, 100vw"
               src="/images/tools/hero-carbide-tools.jpg"
               alt="Group of solid carbide cutting tools including coated step drills, an end mill and a form cutter standing on a machined base."
               priority

@@ -23,6 +23,7 @@ export function ProductCard({ product }: { product: Product }) {
       {/* Media — real photo drops over the SVG render */}
       <div className="relative aspect-[16/10] overflow-hidden">
         <Media
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           src={product.image ?? `/images/products/${product.slug}.jpg`}
           alt={product.name}
           className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"
